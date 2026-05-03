@@ -256,3 +256,16 @@
   mask-composite: exclude;
   pointer-events: none;
 }
+
+/* Hide Replit platform badge */
+[data-replit-badge],
+#replit-badge,
+.__replit-badge,
+iframe[src*="replit.com/badge"],
+div[class*="replit-badge"],
+div[id*="replit-badge"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
