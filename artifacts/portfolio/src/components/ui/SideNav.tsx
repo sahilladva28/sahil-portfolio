@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { scrollToSection } from "@/lib/scroll";
 
 const sections = [
   { id: "hero", label: "Top" },
@@ -24,7 +25,7 @@ export default function SideNav() {
           if (entry.isIntersecting) setActive(entry.target.id);
         });
       },
-      { rootMargin: "-40% 0px -40% 0px" }
+      { rootMargin: "-35% 0px -35% 0px", threshold: 0 }
     );
     sections.forEach(({ id }) => {
       const el = document.getElementById(id);
@@ -33,13 +34,8 @@ export default function SideNav() {
     return () => observer.disconnect();
   }, []);
 
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
-    <div className="fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col gap-3 items-center">
+    <div className="fixed right-5 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col gap-2.5 items-center">
       {sections.map(({ id, label }) => {
         const isActive = active === id;
         return (
@@ -49,41 +45,40 @@ export default function SideNav() {
             onMouseEnter={() => setHovered(id)}
             onMouseLeave={() => setHovered(null)}
           >
-            {/* Label tooltip */}
             <AnimatePresence>
               {hovered === id && (
                 <motion.span
-                  initial={{ opacity: 0, x: 6 }}
+                  initial={{ opacity: 0, x: 8 }}
                   animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 6 }}
+                  exit={{ opacity: 0, x: 8 }}
                   transition={{ duration: 0.15 }}
-                  className="text-xs font-medium text-foreground bg-card border border-border px-2.5 py-1 rounded-lg shadow-md whitespace-nowrap"
+                  className="text-xs font-medium text-foreground bg-card/95 border border-border px-2.5 py-1 rounded-lg shadow-lg whitespace-nowrap backdrop-blur-sm"
                 >
                   {label}
                 </motion.span>
               )}
             </AnimatePresence>
 
-            {/* Dot */}
             <button
-              onClick={() => scrollTo(id)}
+              onClick={() => id === "hero" ? window.scrollTo({ top: 0, behavior: "smooth" }) : scrollToSection(id)}
               aria-label={`Go to ${label}`}
-              className="relative flex items-center justify-center w-5 h-5 group"
+              className="relative flex items-center justify-center w-5 h-5"
+              style={{ touchAction: "manipulation" }}
             >
               <motion.span
                 animate={{
                   width: isActive ? 10 : 6,
                   height: isActive ? 10 : 6,
-                  backgroundColor: isActive ? "hsl(var(--primary))" : "hsl(var(--muted-foreground) / 0.4)",
+                  backgroundColor: isActive ? "hsl(var(--primary))" : "hsl(var(--muted-foreground) / 0.35)",
                 }}
-                transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                transition={{ type: "spring", stiffness: 300, damping: 28 }}
                 className="rounded-full block"
               />
               {isActive && (
                 <motion.span
                   layoutId="sidenav-ring"
                   className="absolute inset-0 rounded-full border border-primary/50"
-                  transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 28 }}
                 />
               )}
             </button>

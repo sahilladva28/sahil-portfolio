@@ -105,12 +105,20 @@
 }
 
 @layer base {
-  * { @apply border-border; }
-  html { scroll-behavior: smooth; }
+  * { @apply border-border box-border; }
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: hidden;
     background-image:
       radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0,200,210,0.06) 0%, transparent 60%);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    touch-action: pan-y;
   }
   .dark body {
     background-image:
@@ -119,6 +127,12 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading tracking-tight;
   }
+  /* Ensure no element causes horizontal overflow */
+  img, video, svg { max-width: 100%; }
+  /* Better tap targets on mobile */
+  button, a { min-height: 44px; }
+  /* Smooth input on mobile */
+  input, textarea, select { font-size: 16px; }
 }
 
 /* Custom scrollbar */

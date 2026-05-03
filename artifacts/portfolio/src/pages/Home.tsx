@@ -17,24 +17,24 @@ import BackToTop from "@/components/ui/BackToTop";
 export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-primary/30">
-      {/* Global interactive overlays */}
       <CursorGlow />
       <ReadingProgress />
       <SideNav />
       <BackToTop />
-
       <Navbar />
 
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-28 pb-32">
+      <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Impact />
-        <Education />
-        <Certifications />
-        <Contact />
+        <div className="space-y-16 sm:space-y-24 lg:space-y-32 pb-24 sm:pb-32">
+          <About />
+          <Skills />
+          <Experience />
+          <Projects />
+          <Impact />
+          <Education />
+          <Certifications />
+          <Contact />
+        </div>
       </main>
 
       <Footer />
