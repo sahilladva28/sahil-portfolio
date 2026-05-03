@@ -171,7 +171,12 @@ export default function Analytics() {
                           </span>
                         </td>
                         <td className="px-4 py-3 max-w-[220px]">
-                          {v.event === "contact_submit" && v.name ? (
+                          {v.event === "resume_click" && v.email ? (
+                            <div>
+                              <div className="font-medium text-white truncate">{v.email}</div>
+                              <div className="text-muted-foreground text-xs">Resume download</div>
+                            </div>
+                          ) : v.event === "contact_submit" && v.name ? (
                             <div>
                               <div className="font-medium text-white truncate">{v.name}</div>
                               <div className="text-muted-foreground text-xs truncate">{v.email}</div>
