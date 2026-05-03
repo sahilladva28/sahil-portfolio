@@ -90,7 +90,7 @@ export default function Analytics() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {[
+          [
             { label: "Total Events", value: visitors.length, icon: Users, color: "text-white" },
             { label: "Page Views", value: pageViews, icon: Eye, color: "text-cyan-400" },
             { label: "Resume Clicks", value: resumeClicks, icon: Download, color: "text-violet-400" },
@@ -101,7 +101,7 @@ export default function Analytics() {
               <div className={`text-2xl font-bold ${stat.color}`}>{stat.value}</div>
               <div className="text-xs text-muted-foreground">{stat.label}</div>
             </motion.div>
-          ))}
+          ))
         </div>
 
         <div className="flex gap-2 flex-wrap">
@@ -147,20 +147,21 @@ export default function Analytics() {
                           </span>
                         </td>
                         <td className="px-4 py-3 max-w-[220px]">
-                          {v.name ? (
-                            <div>
-                              <div className="font-medium text-white truncate">{v.name}</div>
-                              {v.event === "resume_click" ? (
-                                <div className="text-muted-foreground text-xs">Resume download</div>
-                              ) : (
-                                <div className="text-muted-foreground text-xs truncate">{v.email}</div>
-                              )}
-                              {v.message && <div className="text-muted-foreground text-xs truncate mt-0.5 italic">"{v.message}"</div>}
-                            </div>
-                          ) : v.email ? (
+                          {v.event === "resume_click" && v.email ? (
                             <div>
                               <div className="font-medium text-white truncate">{v.email}</div>
                               <div className="text-muted-foreground text-xs">Resume download</div>
+                            </div>
+                          ) : v.event === "page_view" ? (
+                            <div>
+                              <div className="font-medium text-white truncate">{v.name || "Anonymous visitor"}</div>
+                              <div className="text-muted-foreground text-xs truncate">{v.referrer || "Direct visit"}</div>
+                            </div>
+                          ) : v.event === "contact_submit" && v.name ? (
+                            <div>
+                              <div className="font-medium text-white truncate">{v.name}</div>
+                              <div className="text-muted-foreground text-xs truncate">{v.email}</div>
+                              {v.message && <div className="text-muted-foreground text-xs truncate mt-0.5 italic">"{v.message}"</div>}
                             </div>
                           ) : v.referrer ? (
                             <span className="text-muted-foreground text-xs truncate block" title={v.referrer}>from {v.referrer || "direct"}</span>
