@@ -18,7 +18,7 @@ import BackToTop from "@/components/ui/BackToTop";
 
 export default function Home() {
   useEffect(() => {
-    trackEvent("page_view");
+    trackEvent("page_view", { name: "Sahil Ladva" });
   }, []);
 
   return (

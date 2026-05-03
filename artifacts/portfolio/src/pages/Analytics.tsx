@@ -75,12 +75,10 @@ export default function Analytics() {
   return (
     <div className="min-h-screen bg-[#050a10] text-foreground font-sans px-4 py-10 sm:px-8">
       <div className="max-w-5xl mx-auto space-y-8">
-
-        {/* Header */}
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div>
             <h1 className="text-2xl font-bold text-white">Visitor Analytics</h1>
-            <p className="text-sm text-muted-foreground mt-0.5">Everyone who's visited your portfolio</p>
+            <p className="text-sm text-muted-foreground mt-0.5">Everyone who&apos;s visited your portfolio</p>
           </div>
           <button
             onClick={() => load(true)}
@@ -91,7 +89,6 @@ export default function Analytics() {
           </button>
         </div>
 
-        {/* Stat cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
             { label: "Total Events", value: visitors.length, icon: Users, color: "text-white" },
@@ -99,12 +96,7 @@ export default function Analytics() {
             { label: "Resume Clicks", value: resumeClicks, icon: Download, color: "text-violet-400" },
             { label: "Contacts", value: contacts, icon: Mail, color: "text-emerald-400" },
           ].map((stat) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="rounded-xl border border-white/8 bg-white/3 p-4 space-y-2"
-            >
+            <motion.div key={stat.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="rounded-xl border border-white/8 bg-white/3 p-4 space-y-2">
               <stat.icon className={`w-4 h-4 ${stat.color}`} />
               <div className={`text-2xl font-bold ${stat.color}`}>{stat.value}</div>
               <div className="text-xs text-muted-foreground">{stat.label}</div>
@@ -112,33 +104,25 @@ export default function Analytics() {
           ))}
         </div>
 
-        {/* Filter tabs */}
         <div className="flex gap-2 flex-wrap">
           {(["all", "page_view", "resume_click", "contact_submit"] as const).map((f) => (
             <button
               key={f}
               onClick={() => setFilter(f)}
-              className={`px-3 py-1 text-xs rounded-full border transition-all duration-200 font-medium
-                ${filter === f
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "border-white/10 text-muted-foreground hover:border-white/20 hover:text-white"
-                }`}
+              className={`px-3 py-1 text-xs rounded-full border transition-all duration-200 font-medium ${filter === f ? "bg-primary text-primary-foreground border-primary" : "border-white/10 text-muted-foreground hover:border-white/20 hover:text-white"}`}
             >
               {f === "all" ? "All" : EVENT_META[f].label}
             </button>
           ))}
         </div>
 
-        {/* Table */}
         <div className="rounded-xl border border-white/8 overflow-hidden">
           {loading ? (
             <div className="flex items-center justify-center py-24 text-muted-foreground text-sm gap-2">
               <RefreshCw className="w-4 h-4 animate-spin" /> Loading…
             </div>
           ) : filtered.length === 0 ? (
-            <div className="flex items-center justify-center py-24 text-muted-foreground text-sm">
-              No events yet
-            </div>
+            <div className="flex items-center justify-center py-24 text-muted-foreground text-sm">No events yet</div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -148,22 +132,14 @@ export default function Analytics() {
                     <th className="text-left px-4 py-3 font-medium">Details</th>
                     <th className="text-left px-4 py-3 font-medium">Device</th>
                     <th className="text-left px-4 py-3 font-medium">IP</th>
-                    <th className="text-left px-4 py-3 font-medium">
-                      <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> Time</span>
-                    </th>
+                    <th className="text-left px-4 py-3 font-medium"><span className="flex items-center gap-1"><Clock className="w-3 h-3" /> Time</span></th>
                   </tr>
                 </thead>
                 <tbody>
                   {filtered.map((v, i) => {
                     const meta = EVENT_META[v.event];
                     return (
-                      <motion.tr
-                        key={v.id}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: Math.min(i * 0.02, 0.3) }}
-                        className="border-b border-white/5 hover:bg-white/3 transition-colors"
-                      >
+                      <motion.tr key={v.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: Math.min(i * 0.02, 0.3) }} className="border-b border-white/5 hover:bg-white/3 transition-colors">
                         <td className="px-4 py-3">
                           <span className={`inline-flex items-center gap-1.5 text-xs font-medium px-2 py-0.5 rounded-full border ${meta.color}`}>
                             <meta.icon className="w-3 h-3" />
@@ -171,23 +147,23 @@ export default function Analytics() {
                           </span>
                         </td>
                         <td className="px-4 py-3 max-w-[220px]">
-                          {v.event === "resume_click" && v.email ? (
+                          {v.name ? (
+                            <div>
+                              <div className="font-medium text-white truncate">{v.name}</div>
+                              {v.event === "resume_click" ? (
+                                <div className="text-muted-foreground text-xs">Resume download</div>
+                              ) : (
+                                <div className="text-muted-foreground text-xs truncate">{v.email}</div>
+                              )}
+                              {v.message && <div className="text-muted-foreground text-xs truncate mt-0.5 italic">"{v.message}"</div>}
+                            </div>
+                          ) : v.email ? (
                             <div>
                               <div className="font-medium text-white truncate">{v.email}</div>
                               <div className="text-muted-foreground text-xs">Resume download</div>
                             </div>
-                          ) : v.event === "contact_submit" && v.name ? (
-                            <div>
-                              <div className="font-medium text-white truncate">{v.name}</div>
-                              <div className="text-muted-foreground text-xs truncate">{v.email}</div>
-                              {v.message && (
-                                <div className="text-muted-foreground text-xs truncate mt-0.5 italic">"{v.message}"</div>
-                              )}
-                            </div>
                           ) : v.referrer ? (
-                            <span className="text-muted-foreground text-xs truncate block" title={v.referrer}>
-                              from {v.referrer || "direct"}
-                            </span>
+                            <span className="text-muted-foreground text-xs truncate block" title={v.referrer}>from {v.referrer || "direct"}</span>
                           ) : (
                             <span className="text-muted-foreground text-xs">Direct visit</span>
                           )}
@@ -207,9 +183,7 @@ export default function Analytics() {
           )}
         </div>
 
-        <p className="text-xs text-muted-foreground text-center">
-          Showing {filtered.length} of {visitors.length} total events · Auto-stored in your portfolio database
-        </p>
+        <p className="text-xs text-muted-foreground text-center">Showing {filtered.length} of {visitors.length} total events · Auto-stored in your portfolio database</p>
       </div>
     </div>
   );
