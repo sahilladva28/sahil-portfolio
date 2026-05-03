@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, MapPin, Sparkles, Download, Copy, Check, X, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/track";
