@@ -5,7 +5,7 @@ export async function trackEvent(
   extra?: { name?: string; email?: string; message?: string }
 ) {
   try {
-    await fetch(`${BASE}/track`, {
+    const response = await fetch(`${BASE}/track`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -15,7 +15,13 @@ export async function trackEvent(
       }),
       keepalive: true,
     });
+
+    if (!response.ok) {
+      throw new Error(`Track request failed: ${response.status}`);
+    }
+
+    return true;
   } catch {
-    // silently fail — never block UX for analytics
+    return false;
   }
 }

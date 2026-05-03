@@ -13,6 +13,16 @@ router.post("/track", async (req, res) => {
       return;
     }
 
+    const cleanedEmail = typeof email === "string" && email.trim() ? email.trim() : null;
+    const cleanedName = typeof name === "string" && name.trim() ? name.trim() : null;
+    const cleanedMessage = typeof message === "string" && message.trim() ? message.trim() : null;
+    const cleanedReferrer = typeof referrer === "string" && referrer.trim() ? referrer.trim() : null;
+
+    if (event === "resume_click" && !cleanedEmail) {
+      res.status(400).json({ error: "Email is required for resume clicks" });
+      return;
+    }
+
     const ip =
       (req.headers["x-forwarded-for"] as string)?.split(",")[0]?.trim() ||
       req.socket.remoteAddress ||
@@ -20,10 +30,10 @@ router.post("/track", async (req, res) => {
 
     await db.insert(visitorsTable).values({
       event,
-      name: name || null,
-      email: email || null,
-      message: message || null,
-      referrer: referrer || null,
+      name: cleanedName,
+      email: cleanedEmail,
+      message: cleanedMessage,
+      referrer: cleanedReferrer,
       userAgent: req.headers["user-agent"] || null,
       ip,
     });
