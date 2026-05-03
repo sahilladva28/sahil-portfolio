@@ -6,8 +6,6 @@ import { Button } from "@/components/ui/button";
 const roles = [
   "Data Engineer",
   "Data Analyst",
-  "Full-Stack Developer",
-  "Software Engineer",
 ];
 
 const skills = ["Data Engineering", "Data Analytics", "SQL", "Python", "Power BI", "Real-Time Dashboards"];
@@ -19,7 +17,8 @@ function Typewriter({ words }: { words: string[] }) {
   const [displayed, setDisplayed] = useState("");
 
   useEffect(() => {
-    const word = words[wordIndex];
+    const word = words[wordIndex % words.length];
+    if (!word) return;
     let timeout: ReturnType<typeof setTimeout>;
     if (!deleting) {
       if (charIndex < word.length) {
@@ -115,9 +114,9 @@ function MouseParallaxCard() {
         <p className="text-xs section-label">Currently Working On</p>
         <div className="space-y-2.5">
           {[
-            { label: "Real-Time Dashboard", pct: 85, color: "bg-cyan-400" },
-            { label: "Data Pipeline Audit", pct: 70, color: "bg-violet-400" },
-            { label: "Anomaly Detection", pct: 60, color: "bg-emerald-400" },
+            { label: "Sales Pipeline ETL", pct: 90, color: "bg-cyan-400" },
+            { label: "Anomaly Detection Model", pct: 72, color: "bg-violet-400" },
+            { label: "Overdue Payment Dashboard", pct: 55, color: "bg-emerald-400" },
           ].map(({ label, pct, color }) => (
             <div key={label} className="space-y-1">
               <div className="flex justify-between text-xs">

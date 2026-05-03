@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 const links = [
   { icon: Github, href: "https://github.com/sahilladva", label: "GitHub" },
-  { icon: Linkedin, href: "https://linkedin.com/in/sahilladva", label: "LinkedIn" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/sahil-ladva/", label: "LinkedIn" },
   { icon: Mail, href: "mailto:sahilladva@gmail.com", label: "Email" },
 ];
 

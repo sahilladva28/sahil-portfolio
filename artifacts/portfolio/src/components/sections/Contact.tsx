@@ -20,7 +20,7 @@ const links = [
     icon: Linkedin,
     label: "LinkedIn",
     value: "Sahil Ladva",
-    href: "https://linkedin.com/in/sahilladva",
+    href: "https://www.linkedin.com/in/sahil-ladva/",
     color: "text-[#0A66C2]",
     bg: "bg-[#0A66C2]/10",
     border: "hover:border-[#0A66C2]/30",
