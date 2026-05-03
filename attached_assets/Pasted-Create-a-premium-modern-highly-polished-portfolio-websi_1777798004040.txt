@@ -1,0 +1,217 @@
+Create a premium, modern, highly polished portfolio website for a professional with a background in Data Engineering, Data Analytics, and Full-Stack Development.
+
+The website must feel like a top-tier 2026 portfolio: elegant, minimal, visually balanced, mobile-first, responsive, and interactive. Content should be centered on the page so visitors can easily read and interact with it on both desktop and mobile. Use generous whitespace, strong visual hierarchy, soft shadows, subtle gradients, and smooth animations. The site should look sophisticated, recruiter-friendly, and memorable.
+
+PERSONAL BRAND
+Name: Sahil Ladva
+Primary Title: Data Engineer | Data Analyst
+Secondary Title: Full-Stack Developer | Software Engineer
+Location: Mumbai, India
+Core Identity: A developer who builds real-time data systems, dashboards, analytics workflows, secure web applications, and practical AI-based solutions.
+
+DESIGN DIRECTION
+- Style: premium, modern, minimal, clean, future-ready
+- Layout: centered content, max-width container, balanced spacing, strong alignment
+- Mobile-first: the design must look excellent on phones first, then scale beautifully to desktop
+- Typography: use a modern professional font pairing such as Inter, Manrope, Sora, or Space Grotesk
+- Visual tone: confident, smart, trustworthy, and elegant
+- Add subtle motion: fade-in sections, smooth hover effects, parallax or gentle scroll animations, animated counters, and refined transitions
+- Include dark mode by default with an optional light mode toggle
+- Make the site feel dynamic without becoming cluttered
+- Use cards, chips, timelines, stats, and case-study style layouts
+- Keep the interface easy to scan for recruiters and hiring managers
+
+WEBSITE STRUCTURE
+
+1) HERO SECTION
+Create a strong hero section with:
+- My name in large bold typography
+- A short tagline like: “Building real-time data systems, analytics dashboards, and secure digital products.”
+- A concise professional summary
+- Two CTA buttons:
+  - View Projects
+  - Contact Me
+- Add a subtle animated background or gradient accent
+- Add a small “Available for opportunities” style badge if appropriate
+- Show quick highlights such as:
+  - Data Engineering
+  - Data Analytics
+  - SQL
+  - Python
+  - Power BI
+  - Real-Time Dashboards
+
+2) ABOUT SECTION
+Write a polished professional bio based on this profile:
+- I am a Data Engineer and Data Analyst with strong experience in SQL, Python, ETL pipelines, real-time dashboards, data modeling, data warehousing, validation, auditing, and performance optimization.
+- I also have a background in full-stack development and secure web applications.
+- I enjoy turning raw data into actionable business decisions and building systems that are both practical and visually impressive.
+- Keep the tone confident and human, not robotic.
+
+3) SKILLS SECTION
+Create a beautiful skill grid or category cards for:
+- Programming: Python, SQL, JavaScript, PHP
+- Data Engineering: ETL Pipelines, Data Modeling, Data Warehousing, Data Transformation
+- Data Analytics: Power BI, Excel, Data Visualization, KPI Dashboards
+- Databases: MySQL, PostgreSQL, Supabase
+- Tools: Hex, TallyPrime, Git, VS Code, Figma
+- Concepts: Real-Time Data Processing, Data Validation, Data Auditing, Query Optimization
+- Web / Security: HTML, CSS, Bootstrap, Tailwind CSS, Authentication, AES-256, ChaCha20, HMAC
+
+Show the skills in a modern, interactive format using chips, progress bars, or grouped cards.
+
+4) EXPERIENCE SECTION
+Add a polished timeline for my current role:
+
+Current Role:
+Data Analyst (Real-Time Data Systems)
+Genoa Sales LLP, Mumbai, India
+Jan 2026 – Present
+
+Use these points in a refined business style:
+- Built real-time dashboards using Supabase, TallyPrime, and Hex to monitor live financial and operational data.
+- Developed a price validation and anomaly detection system that identified discrepancies worth 5,00,000+ and enabled revenue recovery.
+- Designed a real-time warehouse tracking system for rack-level product movement, reducing backend processing time by 30–60 minutes daily.
+- Created an overdue payment dashboard that categorized clients into 30/60/90-day buckets and improved collection efficiency.
+- Conducted large-scale data audit and reconciliation to identify missing and inconsistent records and improve data accuracy.
+- Built sales performance dashboards to analyze reward-based strategies and measure business impact.
+
+Make this section look premium and achievement-driven, not like a plain resume.
+
+5) PROJECTS SECTION
+Create visually impressive project cards with thumbnails, hover effects, short summaries, tech stack pills, and clear buttons like:
+- View Project
+- LinkedIn Post
+- Case Study
+
+Include these projects:
+
+Project 1: Crypto X
+Description:
+A secure encryption web application focused on secure file and text handling with strong authentication, integrity checks, and role-based access.
+Tech: PHP, MySQL, JavaScript, Tailwind CSS, AES-256, ChaCha20, HMAC
+Highlights:
+- Secure encryption and decryption workflow
+- Role-based dashboard and audit logging
+- Time-limited file sharing with access tracking
+- Responsive UI with strong accessibility and performance
+- Secure onboarding with email verification and tokenized access
+
+Project 2: Multi-Agent Farming Recommendation System
+Description:
+An AI-powered farming recommendation system combining real-time data, market insights, and LLM-based advice to support better farming decisions.
+Highlights:
+- Farmer Data Agent
+- Market Agent
+- Recommendation Agent
+- LLM Advisor Agent
+- Real-time and context-aware decision support
+- Focus on sustainable, practical impact
+
+Project 3: Accenture Gen AI Hackathon Project
+Description:
+A hackathon project built for innovation in data and AI.
+Focus:
+- GenAI
+- Data and AI innovation
+- Problem solving under competition pressure
+- Professional growth and experimentation
+
+Project 4: 30 Days of Code Challenge
+Description:
+A growth and consistency milestone showing discipline, learning, and continuous coding practice.
+Highlight:
+- Completed 30DaysOfCode challenge
+- Strong learning mindset
+- Continuous improvement and problem solving
+
+Project 5: BookKart
+Description:
+A donation management system built with PHP, MySQL, JavaScript, Bootstrap, and AJAX.
+Highlights:
+- Live search and filtering
+- Admin dashboard
+- Pagination and category filters
+- Donation inventory tracking
+- Secure validation and reporting
+
+Project 6: Sales Data Analysis Dashboard
+Description:
+A practice analytics project using Python, Power BI, and Excel.
+Highlights:
+- Cleaned and transformed data
+- Built interactive dashboards
+- Automated weekly reporting
+- Analyzed sales patterns and business trends
+
+For linked projects, include the following LinkedIn references as project buttons:
+- Crypto X project
+- Accenture project
+Also add a section called “Featured on LinkedIn” or “Public Project Highlights” to showcase them elegantly.
+
+6) IMPACT / ACHIEVEMENTS SECTION
+Add animated stat cards or counters with professional metrics such as:
+- 5,00,000+ discrepancy value identified
+- 30–60 minutes saved daily
+- 3+ major projects delivered
+- 95+ performance-focused results
+- 30 Days of Code completed
+- 500+ concurrent users handled in a project
+Present these as clean, credible achievement cards.
+
+7) EDUCATION SECTION
+Add a simple elegant education timeline:
+- B.Tech in Computer Engineering
+  Shah & Anchor Kutchhi Engineering College
+  Dec 2021 – June 2025
+  CGPA: 8.34/10
+
+8) CERTIFICATIONS SECTION
+Show certification cards for:
+- Python Programming
+- Java Programming
+- Figma for UI/UX Design
+- C Programming and SQL
+
+9) CONTACT SECTION
+Create a strong contact area with:
+- Email
+- LinkedIn
+- GitHub
+- A contact form
+- A short closing line like:
+  “Let’s build data products, dashboards, and systems that create real business impact.”
+Make the contact section feel polished and inviting.
+
+INTERACTION REQUIREMENTS
+- Sticky navigation with smooth scrolling
+- Active section highlighting
+- Scroll-triggered animations
+- Smooth hover states for cards and buttons
+- Project cards should expand or open a modal on click
+- Use icons where useful, but keep the design clean
+- Add a toggle for dark/light mode if possible
+- Include a back-to-top button
+- Ensure all buttons and links feel modern and responsive
+
+CONTENT RULES
+- Keep all content concise, professional, and recruiter-friendly
+- Avoid generic filler text
+- Emphasize measurable impact, real-world systems, and technical depth
+- Keep the tone confident and polished
+- Make it feel like a real portfolio for a serious data professional
+- Ensure the layout looks centered and balanced on both mobile and desktop
+
+FINAL OUTPUT
+Generate the complete website with:
+- A visually stunning homepage
+- A strong professional brand identity
+- Well-structured sections
+- Premium typography
+- Smooth animations
+- Responsive design
+- Clean spacing
+- Interactive project presentation
+- Modern UI that stands out from typical portfolios
+
+The final website should feel like a high-end personal brand site for a Data Engineer and Data Analyst who also has strong full-stack and secure application development experience.
