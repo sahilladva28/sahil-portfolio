@@ -62,7 +62,7 @@ const projects = [
     highlights: ["GenAI-powered solution", "Data and AI innovation track", "Rapid prototype delivery", "Professional competition context"],
     tags: ["GenAI", "Python", "Data Innovation", "AI/ML"],
     linkedin: LINKEDIN_PROFILE,
-    linkedinEmbed: null,
+    linkedinEmbed: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7317198397814259713",
     year: "2024",
   },
   {

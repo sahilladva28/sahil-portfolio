@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, MapPin, Sparkles, Download, Copy, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { trackEvent } from "@/lib/track";
+import { scrollToSection } from "@/lib/scroll";
 
 const roles = [
   "Data Engineer",
@@ -260,14 +262,10 @@ export default function Hero() {
               asChild
             >
               <a
-                href="https://drive.google.com/file/d/your-resume-id/view"
+                href="https://drive.google.com/file/d/1x1mTv9e3UsI0zDYc8CQp5x4W15QV5sF9/view?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => {
-                  e.preventDefault();
-                  // Fallback: just trigger contact section scroll
-                  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-                }}
+                onClick={() => trackEvent("resume_click")}
               >
                 <Download className="w-4 h-4" />
                 Resume

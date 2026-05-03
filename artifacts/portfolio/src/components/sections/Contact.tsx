@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, Linkedin, Github, Send, CheckCircle2 } from "lucide-react";
+import { trackEvent } from "@/lib/track";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -45,6 +46,7 @@ export default function Contact() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name || !form.email || !form.message) return;
+    trackEvent("contact_submit", { name: form.name, email: form.email, message: form.message });
     setSent(true);
     setTimeout(() => setSent(false), 4000);
     setForm({ name: "", email: "", message: "" });

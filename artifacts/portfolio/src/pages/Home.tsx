@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { trackEvent } from "@/lib/track";
 import Navbar from "@/components/sections/Navbar";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
@@ -15,6 +17,10 @@ import SideNav from "@/components/ui/SideNav";
 import BackToTop from "@/components/ui/BackToTop";
 
 export default function Home() {
+  useEffect(() => {
+    trackEvent("page_view");
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-primary/30">
       <CursorGlow />
