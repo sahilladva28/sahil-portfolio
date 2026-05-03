@@ -4,6 +4,7 @@ import { ArrowRight, MapPin, Sparkles, Download, Copy, Check, X, FileText } from
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/track";
 import { scrollToSection } from "@/lib/scroll";
+import paperTexture from "@assets/image_1777801332580.png";
 
 const RESUME_URL = "https://drive.google.com/file/d/1x1mTv9e3UsI0zDYc8CQp5x4W15QV5sF9/view?usp=sharing";
 
@@ -284,22 +285,26 @@ export default function Hero() {
         }}>
           <motion.div style={{ rotateX, rotateY, transformStyle: "preserve-3d" }} className="relative">
             <div className="absolute inset-0 rounded-[2rem] bg-primary/10 blur-2xl translate-y-6 scale-95" />
-            <motion.div className="relative rounded-[2rem] border border-border bg-card/80 backdrop-blur-xl p-6 shadow-2xl max-w-[360px]" whileHover={{ y: -6 }}>
-              <div className="flex items-center justify-between mb-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-400/10 border border-emerald-400/20 text-emerald-400 text-xs font-semibold">
-                  <Sparkles className="w-3.5 h-3.5" /> Available for opportunities
+            <motion.div className="relative rounded-[2rem] border border-border/60 bg-transparent backdrop-blur-xl p-5 shadow-2xl max-w-[360px] overflow-hidden" whileHover={{ y: -6 }}>
+              <div className="absolute inset-0 bg-cover bg-center opacity-100" style={{ backgroundImage: `url(${paperTexture})` }} />
+              <div className="absolute inset-0 bg-gradient-to-br from-white/35 via-white/12 to-white/5 dark:from-background/20 dark:via-background/10 dark:to-background/0" />
+              <div className="relative z-10">
+                <div className="flex items-center justify-between mb-6">
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-400/15 border border-emerald-400/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
+                    <Sparkles className="w-3.5 h-3.5" /> Available for opportunities
+                  </div>
+                  <div className="text-xs text-muted-foreground">Updated today</div>
                 </div>
-                <div className="text-xs text-muted-foreground">Updated today</div>
-              </div>
-              <div className="space-y-4 text-sm">
-                <div className="flex items-center gap-3 text-muted-foreground">
-                  <MapPin className="w-4 h-4 text-primary" /> Mumbai, India
-                </div>
-                <div className="flex items-center gap-3 text-muted-foreground">
-                  <Check className="w-4 h-4 text-primary" /> Data Engineering + Analytics
-                </div>
-                <div className="flex items-center gap-3 text-muted-foreground">
-                  <Sparkles className="w-4 h-4 text-primary" /> Premium portfolio with visitor tracking
+                <div className="space-y-4 text-sm">
+                  <div className="flex items-center gap-3 text-slate-600 dark:text-muted-foreground">
+                    <MapPin className="w-4 h-4 text-primary" /> Mumbai, India
+                  </div>
+                  <div className="flex items-center gap-3 text-slate-600 dark:text-muted-foreground">
+                    <Check className="w-4 h-4 text-primary" /> Data Engineering + Analytics
+                  </div>
+                  <div className="flex items-center gap-3 text-slate-600 dark:text-muted-foreground">
+                    <Sparkles className="w-4 h-4 text-primary" /> Premium portfolio with visitor tracking
+                  </div>
                 </div>
               </div>
             </motion.div>
