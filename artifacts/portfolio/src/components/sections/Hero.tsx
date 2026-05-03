@@ -1,10 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowRight, MapPin, Sparkles, Download, Copy, Check, X, FileText } from "lucide-react";
+import { ArrowRight, Download, Copy, Check, X, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/track";
 import { scrollToSection } from "@/lib/scroll";
-import paperTexture from "@assets/image_1777801332580.png";
+import paperTexture from "@assets/image_1777802411071.png";
 
 const RESUME_URL = "https://drive.google.com/file/d/1x1mTv9e3UsI0zDYc8CQp5x4W15QV5sF9/view?usp=sharing";
 
@@ -161,39 +161,6 @@ function ParticleField() {
   );
 }
 
-function FloatingCard() {
-  return (
-    <motion.div className="relative w-full max-w-[340px] rounded-2xl border border-white/10 bg-card/70 backdrop-blur-md p-6 shadow-2xl" whileHover={{ y: -4 }}>
-      <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">Currently Working On</p>
-      <div className="space-y-4">
-        {[
-          { label: "Sales Pipeline ETL", value: 90 },
-          { label: "Anomaly Detection Model", value: 72 },
-          { label: "Overdue Payment Dashboard", value: 55 },
-        ].map((item, idx) => (
-          <div key={item.label}>
-            <div className="flex items-center justify-between mb-1.5 text-sm">
-              <span className="text-muted-foreground">{item.label}</span>
-              <span className="text-foreground font-medium">{item.value}%</span>
-            </div>
-            <div className="h-1.5 rounded-full bg-white/5 overflow-hidden">
-              <motion.div
-                initial={{ width: 0 }}
-                animate={{ width: `${item.value}%` }}
-                transition={{ duration: 1.2, delay: 0.3 + idx * 0.15 }}
-                className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-primary to-emerald-400"
-              />
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="mt-5 text-sm text-emerald-400 flex items-center gap-2">
-        <span className="w-2 h-2 rounded-full bg-emerald-400 pulse-glow" /> Open to new opportunities
-      </div>
-    </motion.div>
-  );
-}
-
 export default function Hero() {
   const [copied, setCopied] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -285,9 +252,12 @@ export default function Hero() {
         }}>
           <motion.div style={{ rotateX, rotateY, transformStyle: "preserve-3d" }} className="relative">
             <div className="absolute inset-0 rounded-[2rem] bg-primary/10 blur-2xl translate-y-6 scale-95" />
-            <motion.div className="relative rounded-[2rem] border border-border/60 bg-transparent backdrop-blur-xl p-5 shadow-2xl max-w-[360px] overflow-hidden" whileHover={{ y: -6 }}>
+            <motion.div className="relative rounded-[2rem] border border-border/60 bg-transparent backdrop-blur-xl p-4 shadow-2xl max-w-[420px] overflow-hidden" whileHover={{ y: -6 }}>
               <div className="absolute inset-0 bg-cover bg-center opacity-100" style={{ backgroundImage: `url(${paperTexture})` }} />
-              <div className="absolute inset-0 bg-gradient-to-br from-white/35 via-white/12 to-white/5 dark:from-background/20 dark:via-background/10 dark:to-background/0" />
+              <div className="absolute inset-0 bg-gradient-to-br from-white/30 via-white/10 to-white/0 dark:from-background/15 dark:via-background/5 dark:to-background/0" />
+              <div className="relative z-10 aspect-video rounded-[1.5rem] border border-white/20 overflow-hidden">
+                <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${paperTexture})` }} />
+              </div>
             </motion.div>
           </motion.div>
         </motion.div>
