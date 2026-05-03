@@ -1,9 +1,95 @@
 import { useState, useEffect, useRef } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowRight, MapPin, Sparkles, Download, Copy, Check } from "lucide-react";
+import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "framer-motion";
+import { ArrowRight, MapPin, Sparkles, Download, Copy, Check, X, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/track";
 import { scrollToSection } from "@/lib/scroll";
+
+const RESUME_URL = "https://drive.google.com/file/d/1x1mTv9e3UsI0zDYc8CQp5x4W15QV5sF9/view?usp=sharing";
+
+function ResumeModal({ onClose }: { onClose: () => void }) {
+  const [email, setEmail] = useState("");
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleOpen() {
+    const trimmed = email.trim();
+    if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+    setError("");
+    await trackEvent("resume_click", { email: trimmed });
+    setDone(true);
+    window.open(RESUME_URL, "_blank", "noopener,noreferrer");
+    setTimeout(onClose, 1200);
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+    >
+      <motion.div
+        initial={{ opacity: 0, scale: 0.92, y: 20 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.92, y: 20 }}
+        transition={{ type: "spring", damping: 22, stiffness: 320 }}
+        className="relative w-full max-w-sm bg-[#0c1520] border border-white/10 rounded-2xl p-7 shadow-2xl"
+      >
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 text-muted-foreground hover:text-white transition"
+        >
+          <X className="w-4 h-4" />
+        </button>
+
+        <div className="flex items-center gap-3 mb-5">
+          <div className="w-10 h-10 rounded-xl bg-primary/15 border border-primary/20 flex items-center justify-center">
+            <FileText className="w-5 h-5 text-primary" />
+          </div>
+          <div>
+            <h2 className="text-base font-bold text-white">Get my Resume</h2>
+            <p className="text-xs text-muted-foreground">Enter your email to open the PDF</p>
+          </div>
+        </div>
+
+        {done ? (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="flex items-center gap-2 text-emerald-400 text-sm font-medium py-3"
+          >
+            <Check className="w-4 h-4" /> Opening your resume…
+          </motion.div>
+        ) : (
+          <div className="space-y-3">
+            <input
+              type="email"
+              placeholder="your@email.com"
+              value={email}
+              onChange={(e) => { setEmail(e.target.value); setError(""); }}
+              onKeyDown={(e) => { if (e.key === "Enter") handleOpen(); }}
+              autoFocus
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 focus:bg-white/8 transition"
+            />
+            {error && <p className="text-xs text-red-400">{error}</p>}
+            <Button
+              className="w-full rounded-xl font-semibold gap-2"
+              onClick={handleOpen}
+            >
+              <Download className="w-4 h-4" />
+              Open Resume
+            </Button>
+          </div>
+        )}
+      </motion.div>
+    </motion.div>
+  );
+}
 
 const roles = [
   "Data Engineer",
@@ -147,6 +233,7 @@ function MouseParallaxCard() {
 
 export default function Hero() {
   const [copied, setCopied] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
 
   const copyEmail = () => {
     navigator.clipboard.writeText("sahilladva@gmail.com");
@@ -259,17 +346,10 @@ export default function Hero() {
               size="lg"
               variant="ghost"
               className="h-12 px-6 text-base font-semibold rounded-full hover:bg-muted/60 transition-all duration-300 gap-2"
-              asChild
+              onClick={() => setResumeOpen(true)}
             >
-              <a
-                href="https://drive.google.com/file/d/1x1mTv9e3UsI0zDYc8CQp5x4W15QV5sF9/view?usp=sharing"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent("resume_click")}
-              >
-                <Download className="w-4 h-4" />
-                Resume
-              </a>
+              <Download className="w-4 h-4" />
+              Resume
             </Button>
           </motion.div>
 
@@ -317,6 +397,10 @@ export default function Hero() {
           className="w-px h-8 bg-gradient-to-b from-primary/60 to-transparent"
         />
       </motion.div>
+
+      <AnimatePresence>
+        {resumeOpen && <ResumeModal onClose={() => setResumeOpen(false)} />}
+      </AnimatePresence>
     </section>
   );
 }
