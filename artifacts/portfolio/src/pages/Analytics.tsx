@@ -90,7 +90,7 @@ export default function Analytics() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          [
+          {[
             { label: "Total Events", value: visitors.length, icon: Users, color: "text-white" },
             { label: "Page Views", value: pageViews, icon: Eye, color: "text-cyan-400" },
             { label: "Resume Clicks", value: resumeClicks, icon: Download, color: "text-violet-400" },
@@ -101,7 +101,7 @@ export default function Analytics() {
               <div className={`text-2xl font-bold ${stat.color}`}>{stat.value}</div>
               <div className="text-xs text-muted-foreground">{stat.label}</div>
             </motion.div>
-          ))
+          ))}
         </div>
 
         <div className="flex gap-2 flex-wrap">
