@@ -4,6 +4,7 @@ import { Moon, Sun, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { scrollToSection, scrollToTop } from "@/lib/scroll";
+import logoImage from "@assets/image_1777802893751.png";
 
 const navItems = [
   { name: "About", id: "about" },
@@ -65,11 +66,10 @@ export default function Navbar() {
               onClick={scrollToTop}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="text-xl font-heading font-bold tracking-tighter min-h-0"
+              className="flex items-center gap-2 min-h-0"
               style={{ minHeight: "unset" }}
             >
-              <span className="gradient-text">SL</span>
-              <span className="text-primary">.</span>
+              <img src={logoImage} alt="Sahil Ladva logo" className="h-8 w-auto object-contain" />
             </motion.button>
 
             {/* Desktop nav */}
